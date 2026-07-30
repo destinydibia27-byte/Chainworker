@@ -333,6 +333,14 @@ DESCRIPTORS: list[ProviderDescriptor] = [
         recommended_model="accounts/fireworks/models/glm-5p2",
         env_key="FIREWORKS_API_KEY",
     ),
+    _compat(
+        "groq",
+        "Groq",
+        base_url="https://api.groq.com/openai/v1",
+        recommended_model="llama-3.3-70b-versatile",
+        env_key="GROQ_API_KEY",
+        endpoint_help="Prefilled with Groq's OpenAI-compatible endpoint.",
+    ),
     ProviderDescriptor(
         name="ollama",
         title="Ollama (local models)",

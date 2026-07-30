@@ -23,6 +23,7 @@ from .agents.base import AgentContext
 from .risk import RiskClass
 from .tools.files import file_tools
 from .tools.git import git_tools
+from .tools.github_ecosystem import github_ecosystem_tools
 from .tools.search import search_tools
 from .tools.shell import shell_tools
 from .tools.todo import todo_tools
@@ -98,6 +99,10 @@ def _todo(context: AgentContext) -> list:
     return todo_tools(context.todo)  # todo_write (drives the Progress panel)
 
 
+def _github_ecosystem(context: AgentContext) -> list:
+    return github_ecosystem_tools()  # github_ecosystem_digest — read-only, no context needed
+
+
 _CAPS: list[Capability] = [
     Capability(
         id="code_files",
@@ -145,6 +150,14 @@ _CAPS: list[Capability] = [
         description="Maintain a visible task/progress list.",
         build=_todo,
         requires=("todo",),
+    Capability(
+        id="github_ecosystem",
+        name="GitHub ecosystem monitor",
+        description="Read-only digest of PRs, releases, and commits across configured repos.",
+        build=_github_ecosystem,
+        requires=(),
+        risk=(RiskClass.READ,),
+    ),
         risk=(RiskClass.READ,),
     ),
 ]
